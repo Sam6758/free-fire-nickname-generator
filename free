@@ -1,9 +1,14 @@
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+HTML_TEMPLATE = """
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Fire Nickname Generator</title>
+    <title>Free Fire Nickename Generator</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800&display=swap" rel="stylesheet">
     <style>
@@ -385,14 +390,14 @@
         <!-- Text Generator Tool -->
         <div class="tool-card">
             <div class="tool-header">
-                <h1>Free Fire Nickname Generator</h1>
-                <p>Transform your ordinary names into 150+ unique styles instantly! Perfect for Free fire Nicknames.</p>
+                <h1>Free Fire Nickename Generator</h1>
+                <p>Transform your ordinary name into 150+ unique styles instantly! Perfect for Free Fire Nickenames .</p>
             </div>
             
             <div class="tool-body">
                 <div class="input-group">
-                    <label for="textInput"><i class="fas fa-keyboard"></i> TYPE YOUR Name HERE:</label>
-                    <textarea id="textInput" placeholder="Enter your text to see it in 150+ Styles...">Free Fire</textarea>
+                    <label for="textInput"><i class="fas fa-keyboard"></i> TYPE YOUR NAME HERE:</label>
+                    <textarea id="textInput" placeholder="Enter your text to see it in 150+ styles...">Free Fire Nickename Generator</textarea>
                 </div>
                 
                 <div class="feature-highlights">
@@ -572,7 +577,7 @@
         function generateFontCards() {
             fontsGrid.innerHTML = '';
             
-            const text = textInput.value || 'Free Fire';
+            const text = textInput.value || 'Free fire';
             
             // Only show up to visibleFontCount
             const fontsToShow = fonts.slice(0, visibleFontCount);
@@ -691,3 +696,11 @@
     </script>
 </body>
 </html>
+"""
+
+@app.route('/')
+def freaky_text_generator():
+    return render_template_string(HTML_TEMPLATE)
+
+if __name__ == '__main__':
+    app.run(debug=True)
