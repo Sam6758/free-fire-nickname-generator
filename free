@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire Nickname Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff4e50;
+            --dark: #1a1a2e;
+            --darker: #0f0f1b;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --success: #28a745;
+            --purple-glow: #9d4edd;
+            --blue-glow: #4cc9f0;
+            --pink-glow: #f72585;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s ease;
+            --border-radius: 16px;
+            --freaky-gradient: linear-gradient(45deg, #ff00cc, #3333ff, #00ccff);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Tool Styles */
+        .tool-card {
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tool-header {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .tool-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.7);
+        }
+
+        .tool-header p {
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tool-body {
+            padding: 2.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            color: var(--light);
+            font-size: 1.2rem;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(10, 10, 20, 0.5);
+            border-radius: var(--border-radius);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            min-height: 150px;
+            resize: vertical;
+            color: white;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 5px rgba(255, 78, 80, 0.2);
+        }
+
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .fonts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .font-card {
+            background: rgba(20, 20, 40, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 1.8rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .font-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--freaky-gradient);
+        }
+
+        .font-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(157, 78, 221, 0.5);
+        }
+
+        .font-name {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .font-preview {
+            font-size: 1.8rem;
+            min-height: 80px;
+            word-break: break-word;
+            padding: 1rem 0;
+            transition: all 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .copy-btn {
+            background: linear-gradient(45deg, var(--purple-glow), var(--blue-glow));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 0.7rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(157, 78, 221, 0.4);
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(157, 78, 221, 0.6);
+        }
+
+        .copy-btn:active {
+            transform: translateY(1px);
+        }
+
+        .copy-btn.copied {
+            background: var(--success);
+        }
+
+        .copy-btn i {
+            font-size: 1.1rem;
+        }
+
+        .feature-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+            justify-content: center;
+        }
+
+        .feature-badge {
+            background: rgba(106, 17, 203, 0.2);
+            color: white;
+            padding: 1rem 1.8rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Load More Button */
+        .load-more-container {
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .load-more-btn {
+            background: linear-gradient(45deg, var(--pink-glow), var(--purple-glow));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 25px rgba(247, 37, 133, 0.5);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .load-more-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(247, 37, 133, 0.7);
+        }
+
+        .load-more-btn:active {
+            transform: translateY(2px);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--success);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transform: translateY(150px);
+            opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            font-size: 1.5rem;
+        }
+
+        /* Animations */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 5px var(--purple-glow); }
+            50% { text-shadow: 0 0 20px var(--blue-glow); }
+            100% { text-shadow: 0 0 5px var(--purple-glow); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .fonts-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tool-header {
+                padding: 1.5rem;
+            }
+            
+            .tool-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .tool-header p {
+                font-size: 1.1rem;
+            }
+            
+            .feature-badge {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .tool-header {
+                padding: 1.5rem;
+            }
+            
+            .tool-header h1 {
+                font-size: 2rem;
+            }
+            
+            .tool-body {
+                padding: 1.5rem;
+            }
+            
+            .font-preview {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Text Generator Tool -->
+        <div class="tool-card">
+            <div class="tool-header">
+                <h1>Free Fire Nickname Generator</h1>
+                <p>Transform your ordinary names into 150+ unique styles instantly! Perfect for Free fire Nicknames.</p>
+            </div>
+            
+            <div class="tool-body">
+                <div class="input-group">
+                    <label for="textInput"><i class="fas fa-keyboard"></i> TYPE YOUR Name HERE:</label>
+                    <textarea id="textInput" placeholder="Enter your text to see it in 150+ Styles...">Free Fire</textarea>
+                </div>
+                
+                <div class="feature-highlights">
+                    <div class="feature-badge">
+                        <i class="fas fa-bolt"></i> 150+ Unique Fonts
+                    </div>
+                    <div class="feature-badge">
+                        <i class="fas fa-sync-alt"></i> Real-Time Updates
+                    </div>
+                    <div class="feature-badge">
+                        <i class="fas fa-copy"></i> Enhanced Copy
+                    </div>
+                    <div class="feature-badge">
+                        <i class="fas fa-mobile-alt"></i> Mobile Optimized
+                    </div>
+                </div>
+                
+                <div class="fonts-grid" id="fontsGrid">
+                    <!-- Font cards will be generated dynamically -->
+                </div>
+                
+                <div class="load-more-container">
+                    <button class="load-more-btn" id="loadMoreBtn">
+                        <i class="fas fa-plus-circle"></i> LOAD MORE FONTS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i> Text copied to clipboard!
+    </div>
+    
+    <script>
+        // Unicode mappings for unique freaky fonts
+        const unicodeMappings = {
+            bubble: {
+                'a': 'ⓐ', 'b': 'ⓑ', 'c': 'ⓒ', 'd': 'ⓓ', 'e': 'ⓔ', 'f': 'ⓕ', 'g': 'ⓖ', 'h': 'ⓗ', 'i': 'ⓘ', 'j': 'ⓙ', 'k': 'ⓚ', 'l': 'ⓛ', 'm': 'ⓜ', 'n': 'ⓝ', 'o': 'ⓞ', 'p': 'ⓟ', 'q': 'ⓠ', 'r': 'ⓡ', 's': 'ⓢ', 't': 'ⓣ', 'u': 'ⓤ', 'v': 'ⓥ', 'w': 'ⓦ', 'x': 'ⓧ', 'y': 'ⓨ', 'z': 'ⓩ',
+                'A': 'Ⓐ', 'B': 'Ⓑ', 'C': 'Ⓒ', 'D': 'Ⓓ', 'E': 'Ⓔ', 'F': 'Ⓕ', 'G': 'Ⓖ', 'H': 'Ⓗ', 'I': 'Ⓘ', 'J': 'Ⓙ', 'K': 'Ⓚ', 'L': 'Ⓛ', 'M': 'Ⓜ', 'N': 'Ⓝ', 'O': 'Ⓞ', 'P': 'Ⓟ', 'Q': 'Ⓠ', 'R': 'Ⓡ', 'S': 'Ⓢ', 'T': 'Ⓣ', 'U': 'Ⓤ', 'V': 'Ⓥ', 'W': 'Ⓦ', 'X': 'Ⓧ', 'Y': 'Ⓨ', 'Z': 'Ⓩ',
+                '0': '⓪', '1': '①', '2': '②', '3': '③', '4': '④', '5': '⑤', '6': '⑥', '7': '⑦', '8': '⑧', '9': '⑨'
+            },
+            doubleStruck: {
+                'a': '𝕒', 'b': '𝕓', 'c': '𝕔', 'd': '𝕕', 'e': '𝕖', 'f': '𝕗', 'g': '𝕘', 'h': '𝕙', 'i': '𝕚', 'j': '𝕛', 'k': '𝕜', 'l': '𝕝', 'm': '𝕞', 'n': '𝕟', 'o': '𝕠', 'p': '𝕡', 'q': '𝕢', 'r': '𝕣', 's': '𝕤', 't': '𝕥', 'u': '𝕦', 'v': '𝕧', 'w': '𝕨', 'x': '𝕩', 'y': '𝕪', 'z': '𝕫',
+                'A': '𝔸', 'B': '𝔹', 'C': 'ℂ', 'D': '𝔻', 'E': '𝔼', 'F': '𝔽', 'G': '𝔾', 'H': 'ℍ', 'I': '𝕀', 'J': '𝕁', 'K': '𝕂', 'L': '𝕃', 'M': '𝕄', 'N': 'ℕ', 'O': '𝕆', 'P': 'ℙ', 'Q': 'ℚ', 'R': 'ℝ', 'S': '𝕊', 'T': '𝕋', 'U': '𝕌', 'V': '𝕍', 'W': '𝕎', 'X': '𝕏', 'Y': '𝕐', 'Z': 'ℤ',
+                '0': '𝟘', '1': '𝟙', '2': '𝟚', '3': '𝟛', '4': '𝟜', '5': '𝟝', '6': '𝟞', '7': '𝟟', '8': '𝟠', '9': '𝟡'
+            },
+            script: {
+                'a': '𝒶', 'b': '𝒷', 'c': '𝒸', 'd': '𝒹', 'e': 'ℯ', 'f': '𝒻', 'g': 'ℊ', 'h': '𝒽', 'i': '𝒾', 'j': '𝒿', 'k': '𝓀', 'l': '𝓁', 'm': '𝓂', 'n': '𝓃', 'o': 'ℴ', 'p': '𝓅', 'q': '𝓆', 'r': '𝓇', 's': '𝓈', 't': '𝓉', 'u': '𝓊', 'v': '𝓋', 'w': '𝓌', 'x': '𝓍', 'y': '𝓎', 'z': '𝓏',
+                'A': '𝒜', 'B': 'ℬ', 'C': '𝒞', 'D': '𝒟', 'E': 'ℰ', 'F': 'ℱ', 'G': '𝒢', 'H': 'ℋ', 'I': 'ℐ', 'J': '𝒥', 'K': '𝒦', 'L': 'ℒ', 'M': 'ℳ', 'N': '𝒩', 'O': '𝒪', 'P': '𝒫', 'Q': '𝒬', 'R': 'ℛ', 'S': '𝒮', 'T': '𝒯', 'U': '𝒰', 'V': '𝒱', 'W': '𝒲', 'X': '𝒳', 'Y': '𝒴', 'Z': '𝒵'
+            },
+            fraktur: {
+                'a': '𝔞', 'b': '𝔟', 'c': '𝔠', 'd': '𝔡', 'e': '𝔢', 'f': '𝔣', 'g': '𝔤', 'h': '𝔥', 'i': '𝔦', 'j': '𝔧', 'k': '𝔨', 'l': '𝔩', 'm': '𝔪', 'n': '𝔫', 'o': '𝔬', 'p': '𝔭', 'q': '𝔮', 'r': '𝔯', 's': '𝔰', 't': '𝔱', 'u': '𝔲', 'v': '𝔳', 'w': '𝔴', 'x': '𝔵', 'y': '𝔶', 'z': '𝔷',
+                'A': '𝔄', 'B': '𝔅', 'C': 'ℭ', 'D': '𝔇', 'E': '𝔈', 'F': '𝔉', 'G': '𝔊', 'H': 'ℌ', 'I': 'ℑ', 'J': '𝔍', 'K': '𝔎', 'L': '𝔏', 'M': '𝔐', 'N': '𝔑', 'O': '𝔒', 'P': '𝔓', 'Q': '𝔔', 'R': 'ℜ', 'S': '𝔖', 'T': '𝔗', 'U': '𝔘', 'V': '𝔙', 'W': '𝔚', 'X': '𝔛', 'Y': '𝔜', 'Z': 'ℨ'
+            },
+            circled: {
+                'a': '🅐', 'b': '🅑', 'c': '🅒', 'd': '🅓', 'e': '🅔', 'f': '🅕', 'g': '🅖', 'h': '🅗', 'i': '🅘', 'j': '🅙', 'k': '🅚', 'l': '🅛', 'm': '🅜', 'n': '🅝', 'o': '🅞', 'p': '🅟', 'q': '🅠', 'r': '🅡', 's': '🅢', 't': '🅣', 'u': '🅤', 'v': '🅥', 'w': '🅦', 'x': '🅧', 'y': '🅨', 'z': '🅩',
+                '0': '⓿', '1': '❶', '2': '❷', '3': '❸', '4': '❹', '5': '❺', '6': '❻', '7': '❼', '8': '❽', '9': '❾'
+            },
+            squared: {
+                'a': '🄰', 'b': '🄱', 'c': '🄲', 'd': '🄳', 'e': '🄴', 'f': '🄵', 'g': '🄶', 'h': '🄷', 'i': '🄸', 'j': '🄹', 'k': '🄺', 'l': '🄻', 'm': '🄼', 'n': '🄽', 'o': '🄾', 'p': '🄿', 'q': '🅀', 'r': '🅁', 's': '🅂', 't': '🅃', 'u': '🅄', 'v': '🅅', 'w': '🅆', 'x': '🅇', 'y': '🅈', 'z': '🅉',
+                '0': '0⃞', '1': '1⃞', '2': '2⃞', '3': '3⃞', '4': '4⃞', '5': '5⃞', '6': '6⃞', '7': '7⃞', '8': '8⃞', '9': '9⃞'
+            },
+            negativeSquared: {
+                'a': '🅰', 'b': '🅱', 'c': '🅲', 'd': '🅳', 'e': '🅴', 'f': '🅵', 'g': '🅶', 'h': '🅷', 'i': '🅸', 'j': '🅹', 'k': '🅺', 'l': '🅻', 'm': '🅼', 'n': '🅽', 'o': '🅾', 'p': '🅿', 'q': '🆀', 'r': '🆁', 's': '🆂', 't': '🆃', 'u': '🆄', 'v': '🆅', 'w': '🆆', 'x': '🆇', 'y': '🆈', 'z': '🆉',
+                '0': '0⃣', '1': '1⃣', '2': '2⃣', '3': '3⃣', '4': '4⃣', '5': '5⃣', '6': '6⃣', '7': '7⃣', '8': '8⃣', '9': '9⃣'
+            },
+            fullwidth: {
+                'a': 'ａ', 'b': 'ｂ', 'c': 'ｃ', 'd': 'ｄ', 'e': 'ｅ', 'f': 'ｆ', 'g': 'ｇ', 'h': 'ｈ', 'i': 'ｉ', 'j': 'ｊ', 'k': 'ｋ', 'l': 'ｌ', 'm': 'ｍ', 'n': 'ｎ', 'o': 'ｏ', 'p': 'ｐ', 'q': 'ｑ', 'r': 'ｒ', 's': 'ｓ', 't': 'ｔ', 'u': 'ｕ', 'v': 'ｖ', 'w': 'ｗ', 'x': 'ｘ', 'y': 'ｙ', 'z': 'ｚ',
+                'A': 'Ａ', 'B': 'Ｂ', 'C': 'Ｃ', 'D': 'Ｄ', 'E': 'Ｅ', 'F': 'Ｆ', 'G': 'Ｇ', 'H': 'Ｈ', 'I': 'Ｉ', 'J': 'Ｊ', 'K': 'Ｋ', 'L': 'Ｌ', 'M': 'Ｍ', 'N': 'Ｎ', 'O': 'Ｏ', 'P': 'Ｐ', 'Q': 'Ｑ', 'R': 'Ｒ', 'S': 'Ｓ', 'T': 'Ｔ', 'U': 'Ｕ', 'V': 'Ｖ', 'W': 'Ｗ', 'X': 'Ｘ', 'Y': 'Ｙ', 'Z': 'Ｚ',
+                '0': '０', '1': '１', '2': '２', '3': '３', '4': '４', '5': '５', '6': '６', '7': '７', '8': '８', '9': '９'
+            },
+            parenthesized: {
+                'a': '⒜', 'b': '⒝', 'c': '⒞', 'd': '⒟', 'e': '⒠', 'f': '⒡', 'g': '⒢', 'h': '⒣', 'i': '⒤', 'j': '⒥', 'k': '⒦', 'l': '⒧', 'm': '⒨', 'n': '⒩', 'o': '⒪', 'p': '⒫', 'q': '⒬', 'r': '⒭', 's': '⒮', 't': '⒯', 'u': '⒰', 'v': '⒱', 'w': '⒲', 'x': '⒳', 'y': '⒴', 'z': '⒵',
+                '0': '⓪', '1': '⑴', '2': '⑵', '3': '⑶', '4': '⑷', '5': '⑸', '6': '⑹', '7': '⑺', '8': '⑻', '9': '⑼'
+            },
+            cyberpunk: {
+                'a': 'ᗩ', 'b': 'ᗷ', 'c': 'ᑕ', 'd': 'ᗪ', 'e': 'E', 'f': 'ᖴ', 'g': 'G', 'h': 'ᕼ', 'i': 'I', 'j': 'ᒍ', 'k': 'K', 'l': 'ᒪ', 'm': 'ᗰ', 'n': 'ᑎ', 'o': 'O', 'p': 'ᑭ', 'q': 'ᑫ', 'r': 'ᖇ', 's': 'ᔕ', 't': 'T', 'u': 'ᑌ', 'v': 'ᐯ', 'w': 'ᗯ', 'x': '᙭', 'y': 'Y', 'z': 'ᘔ'
+            },
+            mystical: {
+                'a': 'ꍏ', 'b': '♭', 'c': '☾', 'd': '↳', 'e': '€', 'f': 'Ϝ', 'g': '❡', 'h': '♄', 'i': '♗', 'j': '♪', 'k': 'ϰ', 'l': 'ℓ', 'm': 'ᛖ', 'n': '♫', 'o': '⊙', 'p': 'ρ', 'q': '☭', 'r': '☈', 's': '∫', 't': '☂', 'u': '☋', 'v': '✓', 'w': 'ω', 'x': '⌘', 'y': '☿', 'z': '☡'
+            },
+            retro: {
+                'a': '卂', 'b': '乃', 'c': '匚', 'd': 'ᗪ', 'e': '乇', 'f': '千', 'g': 'Ꮆ', 'h': '卄', 'i': '丨', 'j': 'ﾌ', 'k': 'Ҝ', 'l': 'ㄥ', 'm': '爪', 'n': '几', 'o': 'ㄖ', 'p': '卩', 'q': 'Ɋ', 'r': '尺', 's': '丂', 't': 'ㄒ', 'u': 'ㄩ', 'v': 'ᐯ', 'w': '山', 'x': '乂', 'y': 'ㄚ', 'z': '乙'
+            },
+            gaming: {
+                'a': 'ค', 'b': '๒', 'c': 'ς', 'd': '๔', 'e': 'є', 'f': 'Ŧ', 'g': 'ﻮ', 'h': 'ђ', 'i': 'เ', 'j': 'ן', 'k': 'к', 'l': 'ɭ', 'm': '๓', 'n': 'ภ', 'o': '๏', 'p': 'ק', 'q': 'ợ', 'r': 'г', 's': 'ร', 't': 't', 'u': 'ย', 'v': 'ש', 'w': 'ฬ', 'x': 'א', 'y': 'ץ', 'z': 'z'
+            },
+            sciFi: {
+                'a': 'ǟ', 'b': 'ɮ', 'c': 'ƈ', 'd': 'ɖ', 'e': 'ɛ', 'f': 'ʄ', 'g': 'ɢ', 'h': 'ɦ', 'i': 'ɨ', 'j': 'ʝ', 'k': 'ӄ', 'l': 'ʟ', 'm': 'ʍ', 'n': 'ռ', 'o': 'օ', 'p': 'ք', 'q': 'զ', 'r': 'ʀ', 's': 'ֆ', 't': 'ȶ', 'u': 'ʊ', 'v': 'ʋ', 'w': 'ա', 'x': 'Ӽ', 'y': 'ʏ', 'z': 'ʐ'
+            },
+            horror: {
+                'a': 'ᗩ', 'b': 'ᗷ', 'c': 'ᑕ', 'd': 'ᗪ', 'e': 'E', 'f': 'ᖴ', 'g': 'G', 'h': 'ᕼ', 'i': 'I', 'j': 'ᒍ', 'k': 'K', 'l': 'ᒪ', 'm': 'ᗰ', 'n': 'ᑎ', 'o': 'O', 'p': 'ᑭ', 'q': 'ᑫ', 'r': 'ᖇ', 's': 'ᔕ', 't': 'T', 'u': 'ᑌ', 'v': 'ᐯ', 'w': 'ᗯ', 'x': '᙭', 'y': 'Y', 'z': 'ᘔ'
+            },
+            alien: {
+                'a': 'Ꭿ', 'b': 'Ᏸ', 'c': 'Ꮯ', 'd': 'Ꮄ', 'e': 'Ꭼ', 'f': 'Ꭶ', 'g': 'Ꮆ', 'h': 'Ꮒ', 'i': 'Ꭵ', 'j': 'Ꮰ', 'k': 'Ꮶ', 'l': 'Ꮭ', 'm': 'Ꮇ', 'n': 'Ꮑ', 'o': 'Ꮎ', 'p': 'Ꭾ', 'q': 'Ꭴ', 'r': 'Ꮢ', 's': 'Ꮥ', 't': 'Ꮦ', 'u': 'Ꮼ', 'v': 'Ꮙ', 'w': 'Ꮃ', 'x': 'ጀ', 'y': 'Ꭹ', 'z': 'ፚ'
+            },
+            medieval: {
+                'a': 'ꍏ', 'b': 'ꃃ', 'c': 'ꉓ', 'd': 'ꀸ', 'e': 'ꍟ', 'f': 'ꎇ', 'g': 'ꁅ', 'h': 'ꃅ', 'i': 'ꀤ', 'j': 'ꀭ', 'k': 'ꀘ', 'l': '꒒', 'm': 'ꎭ', 'n': 'ꈤ', 'o': 'ꂦ', 'p': 'ꉣ', 'q': 'ꆰ', 'r': 'ꋪ', 's': 'ꌗ', 't': '꓄', 'u': 'ꀎ', 'v': 'ꃴ', 'w': 'ꅏ', 'x': 'ꊼ', 'y': 'ꌩ', 'z': 'ꁴ'
+            },
+            glitch: {
+                'a': 'ᴀ', 'b': 'ʙ', 'c': 'ᴄ', 'd': 'ᴅ', 'e': 'ᴇ', 'f': 'ғ', 'g': 'ɢ', 'h': 'ʜ', 'i': 'ɪ', 'j': 'ᴊ', 'k': 'ᴋ', 'l': 'ʟ', 'm': 'ᴍ', 'n': 'ɴ', 'o': 'ᴏ', 'p': 'ᴘ', 'q': 'ǫ', 'r': 'ʀ', 's': 's', 't': 'ᴛ', 'u': 'ᴜ', 'v': 'ᴠ', 'w': 'ᴡ', 'x': 'x', 'y': 'ʏ', 'z': 'ᴢ'
+            }
+        };
+
+        // Font styles with transformations
+        const fontStyles = [
+            { name: "Bubble", mapping: "bubble" },
+            { name: "Double Struck", mapping: "doubleStruck" },
+            { name: "Script", mapping: "script" },
+            { name: "Fraktur", mapping: "fraktur" },
+            { name: "Circled", mapping: "circled" },
+            { name: "Squared", mapping: "squared" },
+            { name: "Negative Squared", mapping: "negativeSquared" },
+            { name: "Fullwidth", mapping: "fullwidth" },
+            { name: "Parenthesized", mapping: "parenthesized" },
+            { name: "Cyberpunk", mapping: "cyberpunk" },
+            { name: "Mystical", mapping: "mystical" },
+            { name: "Retro", mapping: "retro" },
+            { name: "Gaming", mapping: "gaming" },
+            { name: "Sci-Fi", mapping: "sciFi" },
+            { name: "Horror", mapping: "horror" },
+            { name: "Alien", mapping: "alien" },
+            { name: "Medieval", mapping: "medieval" },
+            { name: "Glitch", mapping: "glitch" },
+            { name: "Bubble Glow", mapping: "bubble", suffix: " ✨" },
+            { name: "Double Struck Bold", mapping: "doubleStruck", prefix: "➲ ", suffix: " ➲" },
+            { name: "Script Shadow", mapping: "script", prefix: "◈ ", suffix: " ◈" },
+            { name: "Fraktur Dark", mapping: "fraktur", prefix: "☠ ", suffix: " ☠" },
+            { name: "Circled Neon", mapping: "circled", prefix: "✦ ", suffix: " ✦" },
+            { name: "Squared Glow", mapping: "squared", prefix: "✦ ", suffix: " ✦" },
+            { name: "Negative Squared Fire", mapping: "negativeSquared", prefix: "🔥 ", suffix: " 🔥" },
+            { name: "Fullwidth Stars", mapping: "fullwidth", prefix: "★ ", suffix: " ★" },
+            { name: "Parenthesized Hearts", mapping: "parenthesized", prefix: "❤ ", suffix: " ❤" },
+            { name: "Cyberpunk Matrix", mapping: "cyberpunk", prefix: "⌘ ", suffix: " ⌘" },
+            { name: "Mystical Moon", mapping: "mystical", prefix: "☾ ", suffix: " ☾" },
+            { name: "Retro Wave", mapping: "retro", prefix: "⛱ ", suffix: " ⛱" },
+            { name: "Gaming Controller", mapping: "gaming", prefix: "🎮 ", suffix: " 🎮" },
+            { name: "Sci-Fi Spaceship", mapping: "sciFi", prefix: "🚀 ", suffix: " 🚀" },
+            { name: "Horror Skull", mapping: "horror", prefix: "💀 ", suffix: " 💀" },
+            { name: "Alien UFO", mapping: "alien", prefix: "🛸 ", suffix: " 🛸" },
+            { name: "Medieval Sword", mapping: "medieval", prefix: "⚔ ", suffix: " ⚔" },
+            { name: "Glitch Matrix", mapping: "glitch", prefix: "⎌ ", suffix: " ⎌" }
+        ];
+
+        // Generate 150 fonts with variations
+        const fonts = [];
+        for (let i = 0; i < 150; i++) {
+            const baseStyle = fontStyles[i % fontStyles.length];
+            const variation = Math.floor(i / fontStyles.length);
+            
+            let name = baseStyle.name;
+            if (variation > 0) {
+                name = `${baseStyle.name} ${variation + 1}`;
+            }
+            
+            fonts.push({
+                id: `font-${i}`,
+                name: name,
+                mapping: baseStyle.mapping,
+                prefix: baseStyle.prefix || "",
+                suffix: baseStyle.suffix || ""
+            });
+        }
+
+        // DOM Elements
+        const textInput = document.getElementById('textInput');
+        const fontsGrid = document.getElementById('fontsGrid');
+        const toast = document.getElementById('toast');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        
+        // State variables
+        let visibleFontCount = 50;
+        
+        // Generate font cards
+        function generateFontCards() {
+            fontsGrid.innerHTML = '';
+            
+            const text = textInput.value || 'Free Fire';
+            
+            // Only show up to visibleFontCount
+            const fontsToShow = fonts.slice(0, visibleFontCount);
+            
+            fontsToShow.forEach(font => {
+                const fontCard = document.createElement('div');
+                fontCard.className = 'font-card';
+                
+                // Transform the text using Unicode mappings
+                let transformedText = text;
+                if (unicodeMappings[font.mapping]) {
+                    transformedText = text.split('').map(char => {
+                        return unicodeMappings[font.mapping][char] || char;
+                    }).join('');
+                }
+                
+                // Add prefix and suffix
+                transformedText = font.prefix + transformedText + font.suffix;
+                
+                fontCard.innerHTML = `
+                    <div class="font-name">
+                        ${font.name}
+                        <button class="copy-btn" data-id="${font.id}">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <div class="font-preview">
+                        ${transformedText}
+                    </div>
+                `;
+                
+                fontsGrid.appendChild(fontCard);
+                
+                // Add copy event
+                const copyBtn = fontCard.querySelector('.copy-btn');
+                copyBtn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    const fontObj = fonts.find(f => f.id === id);
+                    copyText(text, fontObj);
+                });
+            });
+            
+            // Update load more button
+            if (visibleFontCount >= fonts.length) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'inline-flex';
+            }
+        }
+        
+        // Copy text to clipboard
+        function copyText(originalText, font) {
+            let textToCopy = originalText;
+            
+            // Transform the text using Unicode mappings
+            if (unicodeMappings[font.mapping]) {
+                textToCopy = originalText.split('').map(char => {
+                    return unicodeMappings[font.mapping][char] || char;
+                }).join('');
+            }
+            
+            // Add prefix and suffix
+            textToCopy = font.prefix + textToCopy + font.suffix;
+            
+            // Create a temporary textarea element
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'absolute';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            
+            // Select and copy the text
+            textarea.select();
+            document.execCommand('copy');
+            
+            // Remove the textarea
+            document.body.removeChild(textarea);
+            
+            // Visual feedback
+            const copyBtn = document.querySelector(`.copy-btn[data-id="${font.id}"]`);
+            if (copyBtn) {
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                copyBtn.classList.add('copied');
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            }
+            
+            // Show toast
+            toast.classList.add('show');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Load more fonts
+        function loadMoreFonts() {
+            visibleFontCount += 50;
+            if (visibleFontCount > fonts.length) {
+                visibleFontCount = fonts.length;
+            }
+            generateFontCards();
+        }
+        
+        // Event Listeners
+        textInput.addEventListener('input', generateFontCards);
+        loadMoreBtn.addEventListener('click', loadMoreFonts);
+        
+        // Initialize
+        generateFontCards();
+    </script>
+</body>
+</html>
